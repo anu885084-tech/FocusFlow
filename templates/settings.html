@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow - Settings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #25264b;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #5556d9;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px #25264b0c;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #5556d9;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .back {
+            color: #5556d9;
+            text-decoration: none;
+        }
+
+        .theme-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .theme-row input {
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚙️ FocusFlow Settings</h1>
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <div class="container">
+
+        <div class="settings-card">
+
+            <h2>👤 Student Profile</h2>
+
+            <p>Manage your personal information.</p>
+
+            <label>Student Name</label>
+
+            <input type="text"
+                   id="studentName"
+                   placeholder="Enter your name">
+
+            <button onclick="saveName()">Save Name</button>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h2>🎨 Appearance</h2>
+
+            <p>Choose your preferred theme.</p>
+
+            <div class="theme-row">
+                <input type="radio" name="theme"
+                       value="light" checked
+                       onchange="changeTheme('light')">
+                <span>☀️ Light Mode</span>
+            </div>
+
+            <div class="theme-row">
+                <input type="radio" name="theme"
+                       value="dark"
+                       onchange="changeTheme('dark')">
+                <span>🌙 Dark Mode</span>
+            </div>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h2>ℹ️ About FocusFlow</h2>
+
+            <p>FocusFlow helps students track study sessions,
+               manage time and understand productivity.</p>
+
+            <p>Version: 1.0</p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("studentName").value =
+            localStorage.getItem("studentName") || "";
+
+        function saveName() {
+
+            const name =
+                document.getElementById("studentName").value.trim();
+
+            if (name === "") {
+                alert("Please enter your name.");
+                return;
+            }
+
+            localStorage.setItem("studentName", name);
+
+            alert("Student name saved successfully!");
+        }
+
+        function changeTheme(theme) {
+
+            if (theme === "dark") {
+                document.body.style.background = "#22234d";
+                document.body.style.color = "white";
+
+                document.querySelectorAll(".settings-card").forEach(card => {
+                    card.style.background = "#353665";
+                    card.style.color = "white";
+                });
+
+            } else {
+                document.body.style.background = "#f4f5fb";
+                document.body.style.color = "#25264b";
+
+                document.querySelectorAll(".settings-card").forEach(card => {
+                    card.style.background = "white";
+                    card.style.color = "#25264b";
+                });
+            }
+
+            localStorage.setItem("focusflowTheme", theme);
+        }
+
+        const savedTheme =
+            localStorage.getItem("focusflowTheme") || "light";
+
+        document.querySelector(
+            'input[name="theme"][value="' + savedTheme + '"]'
+        ).checked = true;
+
+        changeTheme(savedTheme);
+
+    </script>
+
+</body>
+</html>
